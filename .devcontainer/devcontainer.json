@@ -1,0 +1,37 @@
+{
+    "name": "HAW Kiel NSS OAuth2 Implementation",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-azuretools.vscode-docker",
+                "docker.docker",
+                "EditorConfig.EditorConfig",
+                "exiasr.hadolint",
+                "timonwong.shellcheck",
+                "yzhang.markdown-all-in-one",
+                "eamodio.gitlens",
+                "DavidAnson.vscode-markdownlint",
+                "streetsidesoftware.code-spell-checker",
+                "redhat.vscode-yaml",
+                "mikestead.dotenv",
+                // frontend
+                "yoavbls.pretty-ts-errors",
+                "dbaeumer.vscode-eslint",
+                // backend
+                "golang.Go",
+                "ms-vscode.makefile-tools",
+                // api
+                "42Crunch.vscode-openapi"
+            ]
+        }
+    },
+    "mounts": [
+        "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind,consistency=cached"
+    ],
+    "forwardPorts": [
+        5173
+    ]
+}
