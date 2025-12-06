@@ -7,7 +7,6 @@ import (
 	"context"
 	"fmt"
 	"net/http"
-	"time"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/oapi-codegen/runtime"
@@ -18,202 +17,90 @@ const (
 	AuthorizationScopes = "Authorization.Scopes"
 )
 
-// Defines values for Colours.
-const (
-	Amber      Colours = "amber"
-	Blue       Colours = "blue"
-	Chartreuse Colours = "chartreuse"
-	Green      Colours = "green"
-	Magenta    Colours = "magenta"
-	Orange     Colours = "orange"
-	Purple     Colours = "purple"
-	Red        Colours = "red"
-	Teal       Colours = "teal"
-	Vermillion Colours = "vermillion"
-	Violet     Colours = "violet"
-	Yellow     Colours = "yellow"
-)
-
-// Colours defines model for Colours.
-type Colours string
-
-// IncomingCalendar defines model for IncomingCalendar.
-type IncomingCalendar struct {
-	Color *Colours `json:"color,omitempty"`
-	Name  string   `json:"name"`
+// IncomingTask defines model for IncomingTask.
+type IncomingTask struct {
+	Done  bool   `json:"done"`
+	Title string `json:"title"`
 }
 
-// IncomingEvent defines model for IncomingEvent.
-type IncomingEvent struct {
-	AllDay    bool      `json:"allDay"`
-	EndDate   time.Time `json:"endDate"`
-	StartDate time.Time `json:"startDate"`
-	Title     string    `json:"title"`
-}
-
-// OutgoingCalendar defines model for OutgoingCalendar.
-type OutgoingCalendar struct {
-	Color *Colours           `json:"color,omitempty"`
+// OutgoingTask defines model for OutgoingTask.
+type OutgoingTask struct {
+	Done  bool               `json:"done"`
 	Id    openapi_types.UUID `json:"id"`
-	Name  string             `json:"name"`
+	Title string             `json:"title"`
 }
 
-// OutgoingEvent defines model for OutgoingEvent.
-type OutgoingEvent struct {
-	AllDay     bool               `json:"allDay"`
-	CalendarId openapi_types.UUID `json:"calendarId"`
-	EndDate    time.Time          `json:"endDate"`
-	Id         openapi_types.UUID `json:"id"`
-	StartDate  time.Time          `json:"startDate"`
-	Title      string             `json:"title"`
-}
+// TaskId defines model for TaskId.
+type TaskId = openapi_types.UUID
 
-// CalendarId defines model for CalendarId.
-type CalendarId = openapi_types.UUID
+// GetTask defines model for GetTask.
+type GetTask = OutgoingTask
 
-// EventId defines model for EventId.
-type EventId = openapi_types.UUID
+// GetTasks defines model for GetTasks.
+type GetTasks = []OutgoingTask
 
-// GetCalendar defines model for GetCalendar.
-type GetCalendar = OutgoingCalendar
+// PostTask defines model for PostTask.
+type PostTask = OutgoingTask
 
-// GetCalendars defines model for GetCalendars.
-type GetCalendars = []OutgoingCalendar
+// PutTask defines model for PutTask.
+type PutTask = OutgoingTask
 
-// GetEvent defines model for GetEvent.
-type GetEvent = OutgoingEvent
+// PostTaskJSONRequestBody defines body for PostTask for application/json ContentType.
+type PostTaskJSONRequestBody = IncomingTask
 
-// GetEvents defines model for GetEvents.
-type GetEvents = []OutgoingEvent
-
-// PostCalendar defines model for PostCalendar.
-type PostCalendar = OutgoingCalendar
-
-// PostEvent defines model for PostEvent.
-type PostEvent = OutgoingEvent
-
-// PutCalendar defines model for PutCalendar.
-type PutCalendar = OutgoingCalendar
-
-// PutEvent defines model for PutEvent.
-type PutEvent = OutgoingEvent
-
-// PostCalendarJSONRequestBody defines body for PostCalendar for application/json ContentType.
-type PostCalendarJSONRequestBody = IncomingCalendar
-
-// PutCalendarJSONRequestBody defines body for PutCalendar for application/json ContentType.
-type PutCalendarJSONRequestBody = IncomingCalendar
-
-// PostEventJSONRequestBody defines body for PostEvent for application/json ContentType.
-type PostEventJSONRequestBody = IncomingEvent
-
-// PutEventJSONRequestBody defines body for PutEvent for application/json ContentType.
-type PutEventJSONRequestBody = IncomingEvent
+// PutTaskJSONRequestBody defines body for PutTask for application/json ContentType.
+type PutTaskJSONRequestBody = IncomingTask
 
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
-	// Get all calendars
-	// (GET /calendars)
-	GetCalendars(w http.ResponseWriter, r *http.Request)
-	// Create a new calendar
-	// (POST /calendars)
-	PostCalendar(w http.ResponseWriter, r *http.Request)
-	// Delete a calendar
-	// (DELETE /calendars/{calendarId})
-	DeleteCalendar(w http.ResponseWriter, r *http.Request, calendarId CalendarId)
-	// Get a calendar
-	// (GET /calendars/{calendarId})
-	GetCalendar(w http.ResponseWriter, r *http.Request, calendarId CalendarId)
-	// Update an existing calendar
-	// (PUT /calendars/{calendarId})
-	PutCalendar(w http.ResponseWriter, r *http.Request, calendarId CalendarId)
-	// Get all events of a calendar
-	// (GET /calendars/{calendarId}/events)
-	GetEventsForCalendar(w http.ResponseWriter, r *http.Request, calendarId CalendarId)
-	// Create an event for a calendar
-	// (POST /calendars/{calendarId}/events)
-	PostEvent(w http.ResponseWriter, r *http.Request, calendarId CalendarId)
-	// Delete an event
-	// (DELETE /calendars/{calendarId}/events/{eventId})
-	DeleteEvent(w http.ResponseWriter, r *http.Request, calendarId CalendarId, eventId EventId)
-	// Get an event
-	// (GET /calendars/{calendarId}/events/{eventId})
-	GetEvent(w http.ResponseWriter, r *http.Request, calendarId CalendarId, eventId EventId)
-	// Update an existing event
-	// (PUT /calendars/{calendarId}/events/{eventId})
-	PutEvent(w http.ResponseWriter, r *http.Request, calendarId CalendarId, eventId EventId)
-	// Get all events
-	// (GET /events)
-	GetEvents(w http.ResponseWriter, r *http.Request)
+	// Get all task
+	// (GET /tasks)
+	GetTasks(w http.ResponseWriter, r *http.Request)
+	// Create a new task
+	// (POST /tasks)
+	PostTask(w http.ResponseWriter, r *http.Request)
+	// Delete a task
+	// (DELETE /tasks/{id})
+	DeleteTasks(w http.ResponseWriter, r *http.Request, id TaskId)
+	// Get a task
+	// (GET /tasks/{id})
+	GetTask(w http.ResponseWriter, r *http.Request, id TaskId)
+	// Update an existing task
+	// (PUT /tasks/{id})
+	PutTask(w http.ResponseWriter, r *http.Request, id TaskId)
 }
 
 // Unimplemented server implementation that returns http.StatusNotImplemented for each endpoint.
 
 type Unimplemented struct{}
 
-// Get all calendars
-// (GET /calendars)
-func (_ Unimplemented) GetCalendars(w http.ResponseWriter, r *http.Request) {
+// Get all task
+// (GET /tasks)
+func (_ Unimplemented) GetTasks(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
-// Create a new calendar
-// (POST /calendars)
-func (_ Unimplemented) PostCalendar(w http.ResponseWriter, r *http.Request) {
+// Create a new task
+// (POST /tasks)
+func (_ Unimplemented) PostTask(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
-// Delete a calendar
-// (DELETE /calendars/{calendarId})
-func (_ Unimplemented) DeleteCalendar(w http.ResponseWriter, r *http.Request, calendarId CalendarId) {
+// Delete a task
+// (DELETE /tasks/{id})
+func (_ Unimplemented) DeleteTasks(w http.ResponseWriter, r *http.Request, id TaskId) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
-// Get a calendar
-// (GET /calendars/{calendarId})
-func (_ Unimplemented) GetCalendar(w http.ResponseWriter, r *http.Request, calendarId CalendarId) {
+// Get a task
+// (GET /tasks/{id})
+func (_ Unimplemented) GetTask(w http.ResponseWriter, r *http.Request, id TaskId) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
-// Update an existing calendar
-// (PUT /calendars/{calendarId})
-func (_ Unimplemented) PutCalendar(w http.ResponseWriter, r *http.Request, calendarId CalendarId) {
-	w.WriteHeader(http.StatusNotImplemented)
-}
-
-// Get all events of a calendar
-// (GET /calendars/{calendarId}/events)
-func (_ Unimplemented) GetEventsForCalendar(w http.ResponseWriter, r *http.Request, calendarId CalendarId) {
-	w.WriteHeader(http.StatusNotImplemented)
-}
-
-// Create an event for a calendar
-// (POST /calendars/{calendarId}/events)
-func (_ Unimplemented) PostEvent(w http.ResponseWriter, r *http.Request, calendarId CalendarId) {
-	w.WriteHeader(http.StatusNotImplemented)
-}
-
-// Delete an event
-// (DELETE /calendars/{calendarId}/events/{eventId})
-func (_ Unimplemented) DeleteEvent(w http.ResponseWriter, r *http.Request, calendarId CalendarId, eventId EventId) {
-	w.WriteHeader(http.StatusNotImplemented)
-}
-
-// Get an event
-// (GET /calendars/{calendarId}/events/{eventId})
-func (_ Unimplemented) GetEvent(w http.ResponseWriter, r *http.Request, calendarId CalendarId, eventId EventId) {
-	w.WriteHeader(http.StatusNotImplemented)
-}
-
-// Update an existing event
-// (PUT /calendars/{calendarId}/events/{eventId})
-func (_ Unimplemented) PutEvent(w http.ResponseWriter, r *http.Request, calendarId CalendarId, eventId EventId) {
-	w.WriteHeader(http.StatusNotImplemented)
-}
-
-// Get all events
-// (GET /events)
-func (_ Unimplemented) GetEvents(w http.ResponseWriter, r *http.Request) {
+// Update an existing task
+// (PUT /tasks/{id})
+func (_ Unimplemented) PutTask(w http.ResponseWriter, r *http.Request, id TaskId) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -226,8 +113,8 @@ type ServerInterfaceWrapper struct {
 
 type MiddlewareFunc func(http.Handler) http.Handler
 
-// GetCalendars operation middleware
-func (siw *ServerInterfaceWrapper) GetCalendars(w http.ResponseWriter, r *http.Request) {
+// GetTasks operation middleware
+func (siw *ServerInterfaceWrapper) GetTasks(w http.ResponseWriter, r *http.Request) {
 
 	ctx := r.Context()
 
@@ -236,7 +123,7 @@ func (siw *ServerInterfaceWrapper) GetCalendars(w http.ResponseWriter, r *http.R
 	r = r.WithContext(ctx)
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.GetCalendars(w, r)
+		siw.Handler.GetTasks(w, r)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -246,8 +133,8 @@ func (siw *ServerInterfaceWrapper) GetCalendars(w http.ResponseWriter, r *http.R
 	handler.ServeHTTP(w, r)
 }
 
-// PostCalendar operation middleware
-func (siw *ServerInterfaceWrapper) PostCalendar(w http.ResponseWriter, r *http.Request) {
+// PostTask operation middleware
+func (siw *ServerInterfaceWrapper) PostTask(w http.ResponseWriter, r *http.Request) {
 
 	ctx := r.Context()
 
@@ -256,7 +143,7 @@ func (siw *ServerInterfaceWrapper) PostCalendar(w http.ResponseWriter, r *http.R
 	r = r.WithContext(ctx)
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.PostCalendar(w, r)
+		siw.Handler.PostTask(w, r)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -266,17 +153,17 @@ func (siw *ServerInterfaceWrapper) PostCalendar(w http.ResponseWriter, r *http.R
 	handler.ServeHTTP(w, r)
 }
 
-// DeleteCalendar operation middleware
-func (siw *ServerInterfaceWrapper) DeleteCalendar(w http.ResponseWriter, r *http.Request) {
+// DeleteTasks operation middleware
+func (siw *ServerInterfaceWrapper) DeleteTasks(w http.ResponseWriter, r *http.Request) {
 
 	var err error
 
-	// ------------- Path parameter "calendarId" -------------
-	var calendarId CalendarId
+	// ------------- Path parameter "id" -------------
+	var id TaskId
 
-	err = runtime.BindStyledParameterWithOptions("simple", "calendarId", chi.URLParam(r, "calendarId"), &calendarId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true})
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true})
 	if err != nil {
-		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "calendarId", Err: err})
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
 		return
 	}
 
@@ -287,7 +174,7 @@ func (siw *ServerInterfaceWrapper) DeleteCalendar(w http.ResponseWriter, r *http
 	r = r.WithContext(ctx)
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.DeleteCalendar(w, r, calendarId)
+		siw.Handler.DeleteTasks(w, r, id)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -297,17 +184,17 @@ func (siw *ServerInterfaceWrapper) DeleteCalendar(w http.ResponseWriter, r *http
 	handler.ServeHTTP(w, r)
 }
 
-// GetCalendar operation middleware
-func (siw *ServerInterfaceWrapper) GetCalendar(w http.ResponseWriter, r *http.Request) {
+// GetTask operation middleware
+func (siw *ServerInterfaceWrapper) GetTask(w http.ResponseWriter, r *http.Request) {
 
 	var err error
 
-	// ------------- Path parameter "calendarId" -------------
-	var calendarId CalendarId
+	// ------------- Path parameter "id" -------------
+	var id TaskId
 
-	err = runtime.BindStyledParameterWithOptions("simple", "calendarId", chi.URLParam(r, "calendarId"), &calendarId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true})
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true})
 	if err != nil {
-		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "calendarId", Err: err})
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
 		return
 	}
 
@@ -318,7 +205,7 @@ func (siw *ServerInterfaceWrapper) GetCalendar(w http.ResponseWriter, r *http.Re
 	r = r.WithContext(ctx)
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.GetCalendar(w, r, calendarId)
+		siw.Handler.GetTask(w, r, id)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -328,17 +215,17 @@ func (siw *ServerInterfaceWrapper) GetCalendar(w http.ResponseWriter, r *http.Re
 	handler.ServeHTTP(w, r)
 }
 
-// PutCalendar operation middleware
-func (siw *ServerInterfaceWrapper) PutCalendar(w http.ResponseWriter, r *http.Request) {
+// PutTask operation middleware
+func (siw *ServerInterfaceWrapper) PutTask(w http.ResponseWriter, r *http.Request) {
 
 	var err error
 
-	// ------------- Path parameter "calendarId" -------------
-	var calendarId CalendarId
+	// ------------- Path parameter "id" -------------
+	var id TaskId
 
-	err = runtime.BindStyledParameterWithOptions("simple", "calendarId", chi.URLParam(r, "calendarId"), &calendarId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true})
+	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true})
 	if err != nil {
-		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "calendarId", Err: err})
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
 		return
 	}
 
@@ -349,209 +236,7 @@ func (siw *ServerInterfaceWrapper) PutCalendar(w http.ResponseWriter, r *http.Re
 	r = r.WithContext(ctx)
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.PutCalendar(w, r, calendarId)
-	}))
-
-	for _, middleware := range siw.HandlerMiddlewares {
-		handler = middleware(handler)
-	}
-
-	handler.ServeHTTP(w, r)
-}
-
-// GetEventsForCalendar operation middleware
-func (siw *ServerInterfaceWrapper) GetEventsForCalendar(w http.ResponseWriter, r *http.Request) {
-
-	var err error
-
-	// ------------- Path parameter "calendarId" -------------
-	var calendarId CalendarId
-
-	err = runtime.BindStyledParameterWithOptions("simple", "calendarId", chi.URLParam(r, "calendarId"), &calendarId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true})
-	if err != nil {
-		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "calendarId", Err: err})
-		return
-	}
-
-	ctx := r.Context()
-
-	ctx = context.WithValue(ctx, AuthorizationScopes, []string{})
-
-	r = r.WithContext(ctx)
-
-	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.GetEventsForCalendar(w, r, calendarId)
-	}))
-
-	for _, middleware := range siw.HandlerMiddlewares {
-		handler = middleware(handler)
-	}
-
-	handler.ServeHTTP(w, r)
-}
-
-// PostEvent operation middleware
-func (siw *ServerInterfaceWrapper) PostEvent(w http.ResponseWriter, r *http.Request) {
-
-	var err error
-
-	// ------------- Path parameter "calendarId" -------------
-	var calendarId CalendarId
-
-	err = runtime.BindStyledParameterWithOptions("simple", "calendarId", chi.URLParam(r, "calendarId"), &calendarId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true})
-	if err != nil {
-		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "calendarId", Err: err})
-		return
-	}
-
-	ctx := r.Context()
-
-	ctx = context.WithValue(ctx, AuthorizationScopes, []string{})
-
-	r = r.WithContext(ctx)
-
-	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.PostEvent(w, r, calendarId)
-	}))
-
-	for _, middleware := range siw.HandlerMiddlewares {
-		handler = middleware(handler)
-	}
-
-	handler.ServeHTTP(w, r)
-}
-
-// DeleteEvent operation middleware
-func (siw *ServerInterfaceWrapper) DeleteEvent(w http.ResponseWriter, r *http.Request) {
-
-	var err error
-
-	// ------------- Path parameter "calendarId" -------------
-	var calendarId CalendarId
-
-	err = runtime.BindStyledParameterWithOptions("simple", "calendarId", chi.URLParam(r, "calendarId"), &calendarId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true})
-	if err != nil {
-		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "calendarId", Err: err})
-		return
-	}
-
-	// ------------- Path parameter "eventId" -------------
-	var eventId EventId
-
-	err = runtime.BindStyledParameterWithOptions("simple", "eventId", chi.URLParam(r, "eventId"), &eventId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true})
-	if err != nil {
-		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "eventId", Err: err})
-		return
-	}
-
-	ctx := r.Context()
-
-	ctx = context.WithValue(ctx, AuthorizationScopes, []string{})
-
-	r = r.WithContext(ctx)
-
-	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.DeleteEvent(w, r, calendarId, eventId)
-	}))
-
-	for _, middleware := range siw.HandlerMiddlewares {
-		handler = middleware(handler)
-	}
-
-	handler.ServeHTTP(w, r)
-}
-
-// GetEvent operation middleware
-func (siw *ServerInterfaceWrapper) GetEvent(w http.ResponseWriter, r *http.Request) {
-
-	var err error
-
-	// ------------- Path parameter "calendarId" -------------
-	var calendarId CalendarId
-
-	err = runtime.BindStyledParameterWithOptions("simple", "calendarId", chi.URLParam(r, "calendarId"), &calendarId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true})
-	if err != nil {
-		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "calendarId", Err: err})
-		return
-	}
-
-	// ------------- Path parameter "eventId" -------------
-	var eventId EventId
-
-	err = runtime.BindStyledParameterWithOptions("simple", "eventId", chi.URLParam(r, "eventId"), &eventId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true})
-	if err != nil {
-		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "eventId", Err: err})
-		return
-	}
-
-	ctx := r.Context()
-
-	ctx = context.WithValue(ctx, AuthorizationScopes, []string{})
-
-	r = r.WithContext(ctx)
-
-	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.GetEvent(w, r, calendarId, eventId)
-	}))
-
-	for _, middleware := range siw.HandlerMiddlewares {
-		handler = middleware(handler)
-	}
-
-	handler.ServeHTTP(w, r)
-}
-
-// PutEvent operation middleware
-func (siw *ServerInterfaceWrapper) PutEvent(w http.ResponseWriter, r *http.Request) {
-
-	var err error
-
-	// ------------- Path parameter "calendarId" -------------
-	var calendarId CalendarId
-
-	err = runtime.BindStyledParameterWithOptions("simple", "calendarId", chi.URLParam(r, "calendarId"), &calendarId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true})
-	if err != nil {
-		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "calendarId", Err: err})
-		return
-	}
-
-	// ------------- Path parameter "eventId" -------------
-	var eventId EventId
-
-	err = runtime.BindStyledParameterWithOptions("simple", "eventId", chi.URLParam(r, "eventId"), &eventId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true})
-	if err != nil {
-		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "eventId", Err: err})
-		return
-	}
-
-	ctx := r.Context()
-
-	ctx = context.WithValue(ctx, AuthorizationScopes, []string{})
-
-	r = r.WithContext(ctx)
-
-	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.PutEvent(w, r, calendarId, eventId)
-	}))
-
-	for _, middleware := range siw.HandlerMiddlewares {
-		handler = middleware(handler)
-	}
-
-	handler.ServeHTTP(w, r)
-}
-
-// GetEvents operation middleware
-func (siw *ServerInterfaceWrapper) GetEvents(w http.ResponseWriter, r *http.Request) {
-
-	ctx := r.Context()
-
-	ctx = context.WithValue(ctx, AuthorizationScopes, []string{})
-
-	r = r.WithContext(ctx)
-
-	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.GetEvents(w, r)
+		siw.Handler.PutTask(w, r, id)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -675,37 +360,19 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 	}
 
 	r.Group(func(r chi.Router) {
-		r.Get(options.BaseURL+"/calendars", wrapper.GetCalendars)
+		r.Get(options.BaseURL+"/tasks", wrapper.GetTasks)
 	})
 	r.Group(func(r chi.Router) {
-		r.Post(options.BaseURL+"/calendars", wrapper.PostCalendar)
+		r.Post(options.BaseURL+"/tasks", wrapper.PostTask)
 	})
 	r.Group(func(r chi.Router) {
-		r.Delete(options.BaseURL+"/calendars/{calendarId}", wrapper.DeleteCalendar)
+		r.Delete(options.BaseURL+"/tasks/{id}", wrapper.DeleteTasks)
 	})
 	r.Group(func(r chi.Router) {
-		r.Get(options.BaseURL+"/calendars/{calendarId}", wrapper.GetCalendar)
+		r.Get(options.BaseURL+"/tasks/{id}", wrapper.GetTask)
 	})
 	r.Group(func(r chi.Router) {
-		r.Put(options.BaseURL+"/calendars/{calendarId}", wrapper.PutCalendar)
-	})
-	r.Group(func(r chi.Router) {
-		r.Get(options.BaseURL+"/calendars/{calendarId}/events", wrapper.GetEventsForCalendar)
-	})
-	r.Group(func(r chi.Router) {
-		r.Post(options.BaseURL+"/calendars/{calendarId}/events", wrapper.PostEvent)
-	})
-	r.Group(func(r chi.Router) {
-		r.Delete(options.BaseURL+"/calendars/{calendarId}/events/{eventId}", wrapper.DeleteEvent)
-	})
-	r.Group(func(r chi.Router) {
-		r.Get(options.BaseURL+"/calendars/{calendarId}/events/{eventId}", wrapper.GetEvent)
-	})
-	r.Group(func(r chi.Router) {
-		r.Put(options.BaseURL+"/calendars/{calendarId}/events/{eventId}", wrapper.PutEvent)
-	})
-	r.Group(func(r chi.Router) {
-		r.Get(options.BaseURL+"/events", wrapper.GetEvents)
+		r.Put(options.BaseURL+"/tasks/{id}", wrapper.PutTask)
 	})
 
 	return r

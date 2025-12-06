@@ -15,12 +15,11 @@ build:
 .PHONY: dependencies
 dependencies:
 	go mod tidy
-	go mod vendor
 
 .PHONY: clean
 clean:
 	rm -rf $(BIN_DIR)
 
-.PHONY: generate-api
-generate-api:
+.PHONY: api
+api:
 	go tool oapi-codegen -config $(OAPI_CODEGEN_CONFIG_PATH) $(OPENAPI_SPEC_PATH)

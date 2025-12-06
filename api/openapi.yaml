@@ -1,7 +1,6 @@
 openapi: "3.0.3"
 info:
-  title: ⏱️ Tempo Time Tracker API
-  description: A time tracker application to track your working hours and the ones of your peers!
+  title: ToDo Tasks API
   version: "1.0"
 servers:
   - url: http://localhost:8081/api/v1
@@ -10,17 +9,16 @@ servers:
     description: Docker Compose
 security:
   - Authorization: []
-
 paths:
-  /calendars:
+  /tasks:
     get:
       tags:
-        - Calendars
-      summary: Get all calendars
-      operationId: getCalendars
+        - Tasks
+      summary: Get all task
+      operationId: getTasks
       responses:
         "200":
-          $ref: "#/components/responses/GetCalendars"
+          $ref: "#/components/responses/GetTasks"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -33,14 +31,14 @@ paths:
           $ref: "#/components/responses/ServiceUnavailable"
     post:
       tags:
-        - Calendars
-      summary: Create a new calendar
-      operationId: postCalendar
+        - Tasks
+      summary: Create a new task
+      operationId: postTask
       requestBody:
-        $ref: "#/components/requestBodies/IncomingCalendar"
+        $ref: "#/components/requestBodies/IncomingTask"
       responses:
         "201":
-          $ref: "#/components/responses/PostCalendar"
+          $ref: "#/components/responses/PostTask"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -51,17 +49,17 @@ paths:
           $ref: "#/components/responses/InternalServerError"
         "503":
           $ref: "#/components/responses/ServiceUnavailable"
-  /calendars/{calendarId}:
+  /tasks/{id}:
     get:
       tags:
-        - Calendars
-      summary: Get a calendar
-      operationId: getCalendar
+        - Tasks
+      summary: Get a task
+      operationId: getTask
       parameters:
-        - $ref: "#/components/parameters/CalendarId"
+        - $ref: "#/components/parameters/TaskId"
       responses:
         "200":
-          $ref: "#/components/responses/GetCalendar"
+          $ref: "#/components/responses/GetTask"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -74,16 +72,16 @@ paths:
           $ref: "#/components/responses/ServiceUnavailable"
     put:
       tags:
-        - Calendars
-      summary: Update an existing calendar
-      operationId: putCalendar
+        - Tasks
+      summary: Update an existing task
+      operationId: putTask
       parameters:
-        - $ref: "#/components/parameters/CalendarId"
+        - $ref: "#/components/parameters/TaskId"
       requestBody:
-        $ref: "#/components/requestBodies/IncomingCalendar"
+        $ref: "#/components/requestBodies/IncomingTask"
       responses:
         "200":
-          $ref: "#/components/responses/PutCalendar"
+          $ref: "#/components/responses/PutTask"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -96,142 +94,14 @@ paths:
           $ref: "#/components/responses/ServiceUnavailable"
     delete:
       tags:
-        - Calendars
-      summary: Delete a calendar
-      operationId: deleteCalendar
+        - Tasks
+      summary: Delete a task
+      operationId: deleteTasks
       parameters:
-        - $ref: "#/components/parameters/CalendarId"
+        - $ref: "#/components/parameters/TaskId"
       responses:
         "204":
           $ref: "#/components/responses/NoContent"
-        "400":
-          $ref: "#/components/responses/BadRequest"
-        "401":
-          $ref: "#/components/responses/Unauthorized"
-        "404":
-          $ref: "#/components/responses/NotFound"
-        "500":
-          $ref: "#/components/responses/InternalServerError"
-        "503":
-          $ref: "#/components/responses/ServiceUnavailable"
-  /calendars/{calendarId}/events:
-    get:
-      tags:
-        - Events
-      summary: Get all events of a calendar
-      operationId: getEventsForCalendar
-      parameters:
-        - $ref: "#/components/parameters/CalendarId"
-      responses:
-        "200":
-          $ref: "#/components/responses/GetEvents"
-        "400":
-          $ref: "#/components/responses/BadRequest"
-        "401":
-          $ref: "#/components/responses/Unauthorized"
-        "404":
-          $ref: "#/components/responses/NotFound"
-        "500":
-          $ref: "#/components/responses/InternalServerError"
-        "503":
-          $ref: "#/components/responses/ServiceUnavailable"
-    post:
-      tags:
-        - Events
-      summary: Create an event for a calendar
-      operationId: postEvent
-      parameters:
-        - $ref: "#/components/parameters/CalendarId"
-      requestBody:
-        $ref: "#/components/requestBodies/IncomingEvent"
-      responses:
-        "201":
-          $ref: "#/components/responses/PostEvent"
-        "400":
-          $ref: "#/components/responses/BadRequest"
-        "401":
-          $ref: "#/components/responses/Unauthorized"
-        "404":
-          $ref: "#/components/responses/NotFound"
-        "500":
-          $ref: "#/components/responses/InternalServerError"
-        "503":
-          $ref: "#/components/responses/ServiceUnavailable"
-  /calendars/{calendarId}/events/{eventId}:
-    get:
-      tags:
-        - Events
-      summary: Get an event
-      operationId: getEvent
-      parameters:
-        - $ref: "#/components/parameters/CalendarId"
-        - $ref: "#/components/parameters/EventId"
-      responses:
-        "200":
-          $ref: "#/components/responses/GetEvent"
-        "400":
-          $ref: "#/components/responses/BadRequest"
-        "401":
-          $ref: "#/components/responses/Unauthorized"
-        "404":
-          $ref: "#/components/responses/NotFound"
-        "500":
-          $ref: "#/components/responses/InternalServerError"
-        "503":
-          $ref: "#/components/responses/ServiceUnavailable"
-    put:
-      tags:
-        - Events
-      summary: Update an existing event
-      operationId: putEvent
-      parameters:
-        - $ref: "#/components/parameters/CalendarId"
-        - $ref: "#/components/parameters/EventId"
-      requestBody:
-        $ref: "#/components/requestBodies/IncomingEvent"
-      responses:
-        "200":
-          $ref: "#/components/responses/PutEvent"
-        "400":
-          $ref: "#/components/responses/BadRequest"
-        "401":
-          $ref: "#/components/responses/Unauthorized"
-        "404":
-          $ref: "#/components/responses/NotFound"
-        "500":
-          $ref: "#/components/responses/InternalServerError"
-        "503":
-          $ref: "#/components/responses/ServiceUnavailable"
-    delete:
-      tags:
-        - Events
-      summary: Delete an event
-      operationId: deleteEvent
-      parameters:
-        - $ref: "#/components/parameters/CalendarId"
-        - $ref: "#/components/parameters/EventId"
-      responses:
-        "204":
-          $ref: "#/components/responses/NoContent"
-        "400":
-          $ref: "#/components/responses/BadRequest"
-        "401":
-          $ref: "#/components/responses/Unauthorized"
-        "404":
-          $ref: "#/components/responses/NotFound"
-        "500":
-          $ref: "#/components/responses/InternalServerError"
-        "503":
-          $ref: "#/components/responses/ServiceUnavailable"
-  /events:
-    get:
-      tags:
-        - Events
-      summary: Get all events
-      operationId: getEvents
-      responses:
-        "200":
-          $ref: "#/components/responses/GetEvents"
         "400":
           $ref: "#/components/responses/BadRequest"
         "401":
@@ -246,44 +116,26 @@ components:
   securitySchemes:
     Authorization:
       type: oauth2
-      description: OAuth2 Authorization Code Flow (Keycloak)
       flows:
         authorizationCode:
           authorizationUrl: http://localhost:8082/realms/tempo-time-tracker/protocol/openid-connect/auth
           tokenUrl: http://localhost:8082/realms/tempo-time-tracker/protocol/openid-connect/token
           scopes: {}
   parameters:
-    CalendarId:
-      name: calendarId
+    TaskId:
+      name: id
       in: path
       required: true
-      description: The ID of the calendar
-      schema:
-        type: string
-        format: uuid
-    EventId:
-      name: eventId
-      in: path
-      required: true
-      description: The ID of the event
       schema:
         type: string
         format: uuid
   requestBodies:
-    IncomingCalendar:
-      description: Payload for creating or updating a calendar
+    IncomingTask:
       required: true
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/IncomingCalendar"
-    IncomingEvent:
-      description: Payload for creating or updating an event
-      required: true
-      content:
-        application/json:
-          schema:
-            $ref: "#/components/schemas/IncomingEvent"
+            $ref: "#/components/schemas/IncomingTask"
   responses:
     # 200
     Ok:
@@ -306,60 +158,34 @@ components:
     # 503
     ServiceUnavailable:
       description: Service Unavailable
-    GetCalendars:
+    GetTasks:
       description: OK
       content:
         application/json:
           schema:
             type: array
             items:
-              $ref: "#/components/schemas/OutgoingCalendar"
-    PostCalendar:
-      description: Calendar successfully created
+              $ref: "#/components/schemas/OutgoingTask"
+    PostTask:
+      description: Task successfully created
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/OutgoingCalendar"
-    GetCalendar:
+            $ref: "#/components/schemas/OutgoingTask"
+    GetTask:
       description: OK
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/OutgoingCalendar"
-    PutCalendar:
-      description: Calendar successfully updated
+            $ref: "#/components/schemas/OutgoingTask"
+    PutTask:
+      description: Task successfully updated
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/OutgoingCalendar"
-    GetEvents:
-      description: OK
-      content:
-        application/json:
-          schema:
-            type: array
-            items:
-              $ref: "#/components/schemas/OutgoingEvent"
-    GetEvent:
-      description: OK
-      content:
-        application/json:
-          schema:
-            $ref: "#/components/schemas/OutgoingEvent"
-    PostEvent:
-      description: Event successfully created
-      content:
-        application/json:
-          schema:
-            $ref: "#/components/schemas/OutgoingEvent"
-    PutEvent:
-      description: Event successfully updated
-      content:
-        application/json:
-          schema:
-            $ref: "#/components/schemas/OutgoingEvent"
+            $ref: "#/components/schemas/OutgoingTask"
   schemas:
-    CalendarId:
+    TaskId:
       type: object
       properties:
         id:
@@ -367,89 +193,29 @@ components:
           format: uuid
       required:
         - id
-    IncomingCalendar:
-      type: object
-      properties:
-        name:
-          type: string
-          minLength: 1
-        color:
-          $ref: "#/components/schemas/Colours"
-      required:
-        - name
-    OutgoingCalendar:
+    OutgoingTask:
       type: object
       properties:
         id:
-          type: string
-          format: uuid
-        name:
-          type: string
-          minLength: 1
-        color:
-          $ref: "#/components/schemas/Colours"
-      required:
-        - id
-        - name
-    IncomingEvent:
-      type: object
-      properties:
-        title:
-          type: string
-          minLength: 1
-        startDate:
-          type: string
-          format: date-time
-        endDate:
-          type: string
-          format: date-time
-        allDay:
-          type: boolean
-      required:
-        - title
-        - startDate
-        - endDate
-        - allDay
-    OutgoingEvent:
-      type: object
-      properties:
-        id:
-          type: string
-          format: uuid
-        calendarId:
           type: string
           format: uuid
         title:
           type: string
           minLength: 1
-        startDate:
-          type: string
-          format: date-time
-        endDate:
-          type: string
-          format: date-time
-        allDay:
+        done:
           type: boolean
       required:
         - id
-        - calendarId
         - title
-        - startDate
-        - endDate
-        - allDay
-    Colours:
-      # https://www.color-meanings.com/primary-secondary-tertiary-colors/
-      type: string
-      enum:
-        - yellow
-        - amber
-        - orange
-        - vermillion
-        - red
-        - magenta
-        - purple
-        - violet
-        - blue
-        - teal
-        - green
-        - chartreuse
+        - done
+    IncomingTask:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+        done:
+          type: boolean
+      required:
+        - title
+        - done
