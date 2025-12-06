@@ -9,8 +9,10 @@ import (
 	authmiddleware "github.com/psmey/todoapp/internal/auth/middleware"
 	"github.com/psmey/todoapp/internal/config"
 	"github.com/psmey/todoapp/internal/http/api"
+	"github.com/psmey/todoapp/internal/http/server"
 	"github.com/psmey/todoapp/internal/logger"
 	loggermiddleware "github.com/psmey/todoapp/internal/logger/middleware"
+	"github.com/psmey/todoapp/internal/tasks"
 )
 
 func main() {
@@ -37,13 +39,12 @@ func main() {
 	}
 
 	logger.LogDebug("Registering routes")
-	// calendarController, err := calendar.NewCalendarController(config.Database)
-	// if err != nil {
-	// 	logger.LogError("Failed to load controller", err, "controller", "calendar")
-	// }
+	tasksController, err := tasks.BuildController(config.Database)
+	if err != nil {
+		logger.LogError("Failed to load controller", err, "controller", "calendar")
+	}
 
-	// server := server.New(calendarController)
-	server := api.Unimplemented{}
+	server := server.New(tasksController)
 
 	router := chi.NewRouter()
 
