@@ -1,4 +1,4 @@
-module github.com/psmey/time_tracker
+module github.com/psmey/todoapp
 
 go 1.25.4
 

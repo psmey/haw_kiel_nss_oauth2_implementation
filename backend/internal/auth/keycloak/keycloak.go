@@ -6,7 +6,7 @@ import (
 
 	"github.com/Nerzal/gocloak/v13"
 	"github.com/golang-jwt/jwt/v5"
-	"github.com/psmey/time_tracker/internal/logger"
+	"github.com/psmey/todoapp/internal/logger"
 )
 
 var ErrInvalidToken = errors.New("jwt token is invalid")

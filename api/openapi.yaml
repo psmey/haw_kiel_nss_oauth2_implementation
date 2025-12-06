@@ -1,6 +1,6 @@
 openapi: "3.0.3"
 info:
-  title: ToDo Tasks API
+  title: todoapp API
   version: "1.0"
 servers:
   - url: http://localhost:8081/api/v1
@@ -50,26 +50,6 @@ paths:
         "503":
           $ref: "#/components/responses/ServiceUnavailable"
   /tasks/{id}:
-    get:
-      tags:
-        - Tasks
-      summary: Get a task
-      operationId: getTask
-      parameters:
-        - $ref: "#/components/parameters/TaskId"
-      responses:
-        "200":
-          $ref: "#/components/responses/GetTask"
-        "400":
-          $ref: "#/components/responses/BadRequest"
-        "401":
-          $ref: "#/components/responses/Unauthorized"
-        "404":
-          $ref: "#/components/responses/NotFound"
-        "500":
-          $ref: "#/components/responses/InternalServerError"
-        "503":
-          $ref: "#/components/responses/ServiceUnavailable"
     put:
       tags:
         - Tasks
@@ -96,7 +76,7 @@ paths:
       tags:
         - Tasks
       summary: Delete a task
-      operationId: deleteTasks
+      operationId: deleteTask
       parameters:
         - $ref: "#/components/parameters/TaskId"
       responses:
@@ -118,8 +98,8 @@ components:
       type: oauth2
       flows:
         authorizationCode:
-          authorizationUrl: http://localhost:8082/realms/tempo-time-tracker/protocol/openid-connect/auth
-          tokenUrl: http://localhost:8082/realms/tempo-time-tracker/protocol/openid-connect/token
+          authorizationUrl: http://localhost:8082/realms/todoapp/protocol/openid-connect/auth
+          tokenUrl: http://localhost:8082/realms/todoapp/protocol/openid-connect/token
           scopes: {}
   parameters:
     TaskId:

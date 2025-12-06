@@ -7,7 +7,7 @@ services:
     ports:
       - 8081:8080
     volumes:
-    - ./backend/config.yaml:/opt/tempo_time_tracker/config.yaml:ro
+    - ./backend/config.yaml:/opt/todoapp/config.yaml:ro
 
   db:
     image: postgres:18.1

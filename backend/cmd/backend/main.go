@@ -5,12 +5,12 @@ import (
 	"os"
 
 	"github.com/go-chi/chi/v5"
-	"github.com/psmey/time_tracker/internal/auth/keycloak"
-	authmiddleware "github.com/psmey/time_tracker/internal/auth/middleware"
-	"github.com/psmey/time_tracker/internal/config"
-	"github.com/psmey/time_tracker/internal/http/api"
-	"github.com/psmey/time_tracker/internal/logger"
-	loggermiddleware "github.com/psmey/time_tracker/internal/logger/middleware"
+	"github.com/psmey/todoapp/internal/auth/keycloak"
+	authmiddleware "github.com/psmey/todoapp/internal/auth/middleware"
+	"github.com/psmey/todoapp/internal/config"
+	"github.com/psmey/todoapp/internal/http/api"
+	"github.com/psmey/todoapp/internal/logger"
+	loggermiddleware "github.com/psmey/todoapp/internal/logger/middleware"
 )
 
 func main() {

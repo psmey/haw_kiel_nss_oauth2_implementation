@@ -12,4 +12,4 @@ database:
 
 keycloak:
   basePath: http://keycloak:8080
-  realm: tempo-time-tracker
+  realm: todoapp

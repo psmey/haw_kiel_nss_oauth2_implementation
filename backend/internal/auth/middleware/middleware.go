@@ -6,8 +6,8 @@ import (
 	"strings"
 
 	"github.com/golang-jwt/jwt/v5"
-	"github.com/psmey/time_tracker/internal/http/api"
-	"github.com/psmey/time_tracker/internal/logger"
+	"github.com/psmey/todoapp/internal/http/api"
+	"github.com/psmey/todoapp/internal/logger"
 )
 
 type AuthProvider interface {

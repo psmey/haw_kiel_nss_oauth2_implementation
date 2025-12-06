@@ -1,7 +1,7 @@
 package server
 
 import (
-	"github.com/psmey/time_tracker/internal/http/api"
+	"github.com/psmey/todoapp/internal/http/api"
 )
 
 type Server struct {

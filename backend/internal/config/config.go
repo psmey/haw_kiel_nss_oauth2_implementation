@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/psmey/time_tracker/internal/auth/keycloak"
-	"github.com/psmey/time_tracker/internal/database"
-	"github.com/psmey/time_tracker/internal/logger"
+	"github.com/psmey/todoapp/internal/auth/keycloak"
+	"github.com/psmey/todoapp/internal/database"
+	"github.com/psmey/todoapp/internal/logger"
 	"gopkg.in/yaml.v3"
 )
 

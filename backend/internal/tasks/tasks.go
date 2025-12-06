@@ -1,10 +1,10 @@
 package tasks
 
-import "github.com/psmey/time_tracker/internal/database"
+import "github.com/psmey/todoapp/internal/database"
 
-func BuildNewController(config *database.Config) (*Controller, error) {
+func BuildController(config *database.Config) (*Controller, error) {
 	connector := database.NewConnector(config)
-	db, err := connector.NewPostgresDB("tasks")
+	db, err := connector.NewPostgresDB("todoapp")
 	if err != nil {
 		return nil, err
 	}

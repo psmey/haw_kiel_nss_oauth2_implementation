@@ -9,14 +9,14 @@ RUN go mod download
 
 COPY backend/ .
 
-RUN go build -o tempo_time_tracker ./cmd/backend
+RUN go build -o todoapp ./cmd/backend
 
 FROM alpine:3.22.2
 
-WORKDIR /opt/tempo_time_tracker
+WORKDIR /opt/todoapp
 
-COPY --from=builder /app/tempo_time_tracker .
+COPY --from=builder /app/todoapp .
 
 EXPOSE 8080
 
-CMD ["./tempo_time_tracker"]
+CMD ["./todoapp"]

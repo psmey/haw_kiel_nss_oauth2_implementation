@@ -3,8 +3,8 @@ package loggermiddleware
 import (
 	"net/http"
 
-	"github.com/psmey/time_tracker/internal/http/api"
-	"github.com/psmey/time_tracker/internal/logger"
+	"github.com/psmey/todoapp/internal/http/api"
+	"github.com/psmey/todoapp/internal/logger"
 )
 
 func New() api.MiddlewareFunc {

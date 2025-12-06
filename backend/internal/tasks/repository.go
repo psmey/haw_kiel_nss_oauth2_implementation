@@ -1,8 +1,16 @@
 package tasks
 
-import "database/sql"
+import (
+	"database/sql"
+
+	"github.com/google/uuid"
+)
 
 type RepositoryInterface interface {
+	GetTasks()
+	PostTask()
+	DeleteTask()
+	PutTask(id uuid.UUID)
 }
 
 type Repository struct {
@@ -11,4 +19,20 @@ type Repository struct {
 
 func NewRepository(db *sql.DB) *Repository {
 	return &Repository{db: db}
+}
+
+func (repository *Repository) GetTasks() {
+
+}
+
+func (repository *Repository) PostTask() {
+
+}
+
+func (repository *Repository) DeleteTask() {
+
+}
+
+func (repository *Repository) PutTask(id uuid.UUID) {
+
 }

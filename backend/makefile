@@ -1,5 +1,5 @@
 BIN_DIR := ./bin
-BIN_PATH := $(BIN_DIR)/time_tracker_backend
+BIN_PATH := $(BIN_DIR)/todoapp
 CMD_DIR := ./cmd/backend
 OPENAPI_SPEC_PATH := ../api/openapi.yaml
 OAPI_CODEGEN_CONFIG_PATH := ./oapi_codegen_config.yaml

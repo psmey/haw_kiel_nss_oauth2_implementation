@@ -33,9 +33,6 @@ type OutgoingTask struct {
 // TaskId defines model for TaskId.
 type TaskId = openapi_types.UUID
 
-// GetTask defines model for GetTask.
-type GetTask = OutgoingTask
-
 // GetTasks defines model for GetTasks.
 type GetTasks = []OutgoingTask
 
@@ -61,10 +58,7 @@ type ServerInterface interface {
 	PostTask(w http.ResponseWriter, r *http.Request)
 	// Delete a task
 	// (DELETE /tasks/{id})
-	DeleteTasks(w http.ResponseWriter, r *http.Request, id TaskId)
-	// Get a task
-	// (GET /tasks/{id})
-	GetTask(w http.ResponseWriter, r *http.Request, id TaskId)
+	DeleteTask(w http.ResponseWriter, r *http.Request, id TaskId)
 	// Update an existing task
 	// (PUT /tasks/{id})
 	PutTask(w http.ResponseWriter, r *http.Request, id TaskId)
@@ -88,13 +82,7 @@ func (_ Unimplemented) PostTask(w http.ResponseWriter, r *http.Request) {
 
 // Delete a task
 // (DELETE /tasks/{id})
-func (_ Unimplemented) DeleteTasks(w http.ResponseWriter, r *http.Request, id TaskId) {
-	w.WriteHeader(http.StatusNotImplemented)
-}
-
-// Get a task
-// (GET /tasks/{id})
-func (_ Unimplemented) GetTask(w http.ResponseWriter, r *http.Request, id TaskId) {
+func (_ Unimplemented) DeleteTask(w http.ResponseWriter, r *http.Request, id TaskId) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -153,8 +141,8 @@ func (siw *ServerInterfaceWrapper) PostTask(w http.ResponseWriter, r *http.Reque
 	handler.ServeHTTP(w, r)
 }
 
-// DeleteTasks operation middleware
-func (siw *ServerInterfaceWrapper) DeleteTasks(w http.ResponseWriter, r *http.Request) {
+// DeleteTask operation middleware
+func (siw *ServerInterfaceWrapper) DeleteTask(w http.ResponseWriter, r *http.Request) {
 
 	var err error
 
@@ -174,38 +162,7 @@ func (siw *ServerInterfaceWrapper) DeleteTasks(w http.ResponseWriter, r *http.Re
 	r = r.WithContext(ctx)
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.DeleteTasks(w, r, id)
-	}))
-
-	for _, middleware := range siw.HandlerMiddlewares {
-		handler = middleware(handler)
-	}
-
-	handler.ServeHTTP(w, r)
-}
-
-// GetTask operation middleware
-func (siw *ServerInterfaceWrapper) GetTask(w http.ResponseWriter, r *http.Request) {
-
-	var err error
-
-	// ------------- Path parameter "id" -------------
-	var id TaskId
-
-	err = runtime.BindStyledParameterWithOptions("simple", "id", chi.URLParam(r, "id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true})
-	if err != nil {
-		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
-		return
-	}
-
-	ctx := r.Context()
-
-	ctx = context.WithValue(ctx, AuthorizationScopes, []string{})
-
-	r = r.WithContext(ctx)
-
-	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		siw.Handler.GetTask(w, r, id)
+		siw.Handler.DeleteTask(w, r, id)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -366,10 +323,7 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 		r.Post(options.BaseURL+"/tasks", wrapper.PostTask)
 	})
 	r.Group(func(r chi.Router) {
-		r.Delete(options.BaseURL+"/tasks/{id}", wrapper.DeleteTasks)
-	})
-	r.Group(func(r chi.Router) {
-		r.Get(options.BaseURL+"/tasks/{id}", wrapper.GetTask)
+		r.Delete(options.BaseURL+"/tasks/{id}", wrapper.DeleteTask)
 	})
 	r.Group(func(r chi.Router) {
 		r.Put(options.BaseURL+"/tasks/{id}", wrapper.PutTask)
