@@ -1,17 +1,10 @@
 import { createBrowserRouter, RouterProvider, type RouteObject } from 'react-router';
-import { UserInterface } from '../user-interface';
-import { CalendarPage } from '../user-interface/pages/calendar';
+import { UserInterface } from '../UserInterface';
 
 const routeObject: RouteObject[] = [
   {
     path: '/',
     Component: UserInterface,
-    children: [
-      {
-        path: '',
-        Component: CalendarPage
-      }
-    ]
   },
 ]
 

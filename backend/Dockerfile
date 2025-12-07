@@ -1,13 +1,12 @@
-# Use the official Go image as the build stage
 FROM golang:1.25.4-alpine3.22 AS builder
 
 WORKDIR /app
 
-COPY backend/go.mod backend/go.sum ./
+COPY go.mod go.sum ./
 
 RUN go mod download
 
-COPY backend/ .
+COPY . .
 
 RUN go build -o todoapp ./cmd/backend
 

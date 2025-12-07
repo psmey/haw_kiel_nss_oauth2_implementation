@@ -18,6 +18,7 @@ RUN apt-get update \
     ca-certificates \
     software-properties-common \
     shellcheck \
+    openjdk-25-jdk \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Hadolint
