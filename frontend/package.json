@@ -8,7 +8,8 @@
         "dev-docker": "vite --host 0.0.0.0",
         "build": "tsc -b && vite build",
         "lint": "eslint .",
-        "preview": "vite preview"
+        "preview": "vite preview",
+        "generate-api": "openapi-generator-cli generate -i ../api/openapi.yaml -g typescript-axios -o src/api"
     },
     "dependencies": {
         "@emotion/react": "^11.14.0",
@@ -29,6 +30,7 @@
         "@fullcalendar/interaction": "^6.1.19",
         "@fullcalendar/react": "^6.1.19",
         "@fullcalendar/timegrid": "^6.1.19",
+        "@openapitools/openapi-generator-cli": "^2.25.2",
         "@popperjs/core": "^2.11.8",
         "@types/node": "^24.10.1",
         "@types/react": "^19.2.5",
