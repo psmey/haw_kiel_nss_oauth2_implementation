@@ -4,13 +4,14 @@ import (
 	"database/sql"
 
 	"github.com/google/uuid"
+	"github.com/psmey/todoapp/internal/logger"
 )
 
 type RepositoryInterface interface {
-	GetTasks(userId uuid.UUID)
-	PostTask(task Task, userId uuid.UUID)
-	DeleteTask(id uuid.UUID, userId uuid.UUID)
-	PutTask(id uuid.UUID, userId uuid.UUID)
+	SelectTasks(userId *uuid.UUID) ([]Task, error)
+	InsertTask(task *Task) (int64, error)
+	DeleteTask(id, userId *uuid.UUID) (int64, error)
+	UpdateTask(task *Task) (int64, error)
 }
 
 type Repository struct {
@@ -35,18 +36,111 @@ func EnsureDBTable(db *sql.DB) error {
 	return err
 }
 
-func (repository *Repository) GetTasks() {
+func (repository *Repository) SelectTasks(userId *uuid.UUID) ([]Task, error) {
+	query := `
+        SELECT id, user_id, title, done
+        FROM tasks
+        WHERE user_id = $1
+    `
 
+	rows, err := repository.db.Query(query, userId)
+	if err != nil {
+		logger.LogError("failed to fetch tasks", err)
+		return nil, err
+	}
+	defer rows.Close()
+
+	tasks := []Task{}
+
+	for rows.Next() {
+		var task Task
+		if err := rows.Scan(&task.Id, &task.UserId, &task.Title, &task.Done); err != nil {
+			logger.LogError("failed to scan row", err)
+			return nil, err
+		}
+		tasks = append(tasks, task)
+	}
+
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	return tasks, nil
 }
 
-func (repository *Repository) PostTask() {
+func (repository *Repository) InsertTask(task *Task) (int64, error) {
+	query := `
+	INSERT INTO tasks (id, user_id, title, done)
+	VALUES ($1, $2, $3, $4)
+	`
 
+	result, err := repository.db.Exec(
+		query,
+		task.Id,
+		task.UserId,
+		task.Title,
+		task.Done,
+	)
+	if err != nil {
+		logger.LogError("failed to create task on db", err)
+		return -1, err
+	}
+
+	rowsAffected, err := result.RowsAffected()
+	logger.LogDebug("extract rows affected", "rowsAffected", rowsAffected)
+	if err != nil {
+		logger.LogError("failed to get rows affected", err)
+		return -1, err
+	}
+
+	return rowsAffected, nil
 }
 
-func (repository *Repository) DeleteTask() {
+func (repository *Repository) DeleteTask(id, userId *uuid.UUID) (int64, error) {
+	query := `
+        DELETE FROM tasks
+        WHERE id = $1 AND user_id = $2
+    `
 
+	result, err := repository.db.Exec(query, id, userId)
+	if err != nil {
+		logger.LogError("failed to delete task", err)
+		return -1, err
+	}
+
+	rowsAffected, err := result.RowsAffected()
+	if err != nil {
+		logger.LogError("failed to get rows affected", err)
+		return -1, err
+	}
+
+	return rowsAffected, nil
 }
 
-func (repository *Repository) PutTask(id uuid.UUID) {
+func (repository *Repository) UpdateTask(task *Task) (int64, error) {
+	query := `
+        UPDATE tasks
+        SET title = $1, done = $2
+        WHERE id = $3 AND user_id = $4
+    `
 
+	result, err := repository.db.Exec(
+		query,
+		task.Title,
+		task.Done,
+		task.Id,
+		task.UserId,
+	)
+	if err != nil {
+		logger.LogError("failed to update task", err)
+		return -1, err
+	}
+
+	rowsAffected, err := result.RowsAffected()
+	if err != nil {
+		logger.LogError("failed to get rows affected", err)
+		return -1, err
+	}
+
+	return rowsAffected, nil
 }

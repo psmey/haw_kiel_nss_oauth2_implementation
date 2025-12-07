@@ -5,7 +5,8 @@
         "dbname",
         "noninteractive",
         "pgadmin",
-        "sslmode"
+        "sslmode",
+        "uuid"
     ],
     "editor.codeActionsOnSave": {
         "source.fixAll": "always"
