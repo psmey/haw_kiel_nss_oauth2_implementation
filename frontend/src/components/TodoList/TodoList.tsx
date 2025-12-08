@@ -7,13 +7,13 @@ export function TodoList() {
   const [loading, setLoading] = useState(true);
 
   const api = new TasksApi(
-    new Configuration({ basePath: "http://backend:8081/api/v1" })
+    new Configuration({ basePath: "http://localhost:8081/api/v1" })
   );
 
   useEffect(() => {
     api.getTasks()
-      .then((res) => {
-        setTodos(res.data);
+      .then((response) => {
+        setTodos(response.data);
         setLoading(false);
       })
       .catch((err) => {
@@ -60,20 +60,19 @@ export function TodoList() {
   }
 
   return (
-    <>
-      <ul>
-        {todos.map((todo) => (
-          <li key={todo.id}>
-            <TodoItem
-              label={todo.title}
-              checked={todo.done}
-              onChange={() => toggleTodo(todo)}
-            ></TodoItem>
-          </li>
-        ))}
-        <li>
-        </li>
-      </ul>
-    </>
+    <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+      {todos.map((todo) => {
+        console.log("Rendering todo:", todo)
+        return (
+          <TodoItem
+            key={todo.id}
+            label={todo.title}
+            checked={todo.done}
+            onChange={() => toggleTodo(todo)}
+          />
+
+        )
+      })}
+    </div>
   );
 }
