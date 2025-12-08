@@ -37,7 +37,6 @@ func main() {
 	middleware := []api.MiddlewareFunc{
 		loggermiddleware.New(),
 		authmiddleware.New(keycloakClient),
-		cors.New(*config.Cors),
 	}
 
 	logger.LogDebug("Registering routes")
@@ -49,6 +48,8 @@ func main() {
 	server := server.New(tasksController)
 
 	router := chi.NewRouter()
+
+	router.Use(cors.New(*config.Cors))
 
 	handler := api.HandlerWithOptions(server, api.ChiServerOptions{
 		BaseURL:     "/api/v1",

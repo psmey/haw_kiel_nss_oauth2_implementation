@@ -8,17 +8,16 @@ import (
 )
 
 type Config struct {
-	allowedOrigins []string `yaml:"allowedOrigins"`
+	AllowedOrigins []string `yaml:"allowedOrigins"`
 }
 
 func New(config Config) api.MiddlewareFunc {
-	corsHandler := cors.Handler(
-		cors.Options{
-			AllowedOrigins: config.allowedOrigins,
-			AllowedMethods: []string{"GET", "POST", "PUT", "DELETE"},
-			AllowedHeaders: []string{"Accept", "Authorization", "Content-Type", "X-CSRF-Token"},
-		},
-	)
+	corsHandler := cors.Handler(cors.Options{
+		AllowedOrigins:   config.AllowedOrigins,
+		AllowedMethods:   []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
+		AllowedHeaders:   []string{"Accept", "Authorization", "Content-Type", "X-CSRF-Token"},
+		AllowCredentials: true,
+	})
 
 	return func(next http.Handler) http.Handler {
 		return corsHandler(next)
