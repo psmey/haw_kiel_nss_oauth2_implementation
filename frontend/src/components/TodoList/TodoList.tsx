@@ -7,7 +7,7 @@ export function TodoList() {
   const [loading, setLoading] = useState(true);
 
   const api = new TasksApi(
-    new Configuration({ basePath: "http://localhost:8081/api/v1" })
+    new Configuration({ basePath: "http://backend:8081/api/v1" })
   );
 
   useEffect(() => {
@@ -39,19 +39,12 @@ export function TodoList() {
     }
   };
 
-  let mytesttodo: OutgoingTask = {
-    id: "123",
-    title: "my test todo",
-    done: true
-  }
-
   if (loading) {
     return (
       <>
         <p style={{
           color: "GrayText"
         }}>Loading tasks...</p>
-        <TodoItem label={mytesttodo.title} checked={mytesttodo.done} onChange={() => toggleTodo(mytesttodo)}></TodoItem>
       </>
     )
   }
@@ -62,7 +55,6 @@ export function TodoList() {
         <p style={{
           color: "GrayText"
         }}>No tasks so far</p>
-        <TodoItem label={mytesttodo.title} checked={mytesttodo.done} onChange={() => toggleTodo(mytesttodo)}></TodoItem>
       </>
     )
   }
@@ -80,7 +72,6 @@ export function TodoList() {
           </li>
         ))}
         <li>
-          <TodoItem label={mytesttodo.title} checked={mytesttodo.done} onChange={() => toggleTodo(mytesttodo)}></TodoItem>
         </li>
       </ul>
     </>
