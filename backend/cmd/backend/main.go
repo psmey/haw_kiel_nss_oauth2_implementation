@@ -12,6 +12,7 @@ import (
 	"github.com/psmey/todoapp/internal/http/server"
 	"github.com/psmey/todoapp/internal/logger"
 	loggermiddleware "github.com/psmey/todoapp/internal/logger/middleware"
+	"github.com/psmey/todoapp/internal/middleware/cors"
 	"github.com/psmey/todoapp/internal/tasks"
 )
 
@@ -36,6 +37,7 @@ func main() {
 	middleware := []api.MiddlewareFunc{
 		loggermiddleware.New(),
 		authmiddleware.New(keycloakClient),
+		cors.New(*config.Cors),
 	}
 
 	logger.LogDebug("Registering routes")

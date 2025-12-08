@@ -1,0 +1,26 @@
+package cors
+
+import (
+	"net/http"
+
+	"github.com/go-chi/cors"
+	"github.com/psmey/todoapp/internal/http/api"
+)
+
+type Config struct {
+	allowedOrigins []string `yaml:"allowedOrigins"`
+}
+
+func New(config Config) api.MiddlewareFunc {
+	corsHandler := cors.Handler(
+		cors.Options{
+			AllowedOrigins: config.allowedOrigins,
+			AllowedMethods: []string{"GET", "POST", "PUT", "DELETE"},
+			AllowedHeaders: []string{"Accept", "Authorization", "Content-Type", "X-CSRF-Token"},
+		},
+	)
+
+	return func(next http.Handler) http.Handler {
+		return corsHandler(next)
+	}
+}

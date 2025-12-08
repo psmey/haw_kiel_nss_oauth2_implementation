@@ -13,3 +13,8 @@ database:
 keycloak:
   basePath: http://keycloak:8080
   realm: todoapp
+
+cors:
+  allowedOrigins:
+    - https://frontend:80
+    - http://localhost:5173
