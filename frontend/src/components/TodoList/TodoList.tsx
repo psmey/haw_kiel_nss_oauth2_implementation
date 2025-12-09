@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { TasksApi, Configuration, type OutgoingTask, type IncomingTask } from "../../api"; // adjust path to your generated client
 import { TodoItem } from "../TodoItem";
+import { AddTodoItem } from "../AddTodoItem";
 
 export function TodoList() {
   const [todos, setTodos] = useState<OutgoingTask[]>([]);
@@ -39,6 +40,10 @@ export function TodoList() {
     }
   };
 
+  const handleTaskAdded = (newTask: OutgoingTask) => {
+    setTodos((prevTodos) => [newTask, ...prevTodos]);
+  };
+
   if (loading) {
     return (
       <>
@@ -61,6 +66,7 @@ export function TodoList() {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+      <AddTodoItem onTaskAdded={handleTaskAdded} />
       {todos.map((todo) => {
         return (
           <TodoItem
