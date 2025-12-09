@@ -10,13 +10,15 @@ export const keycloak = new Keycloak({
 
 export async function initAuth(): Promise<boolean> {
   const authenticated = await keycloak.init({
-    onLoad: "login-required",
+    onLoad: "check-sso",
     pkceMethod: "S256",
-    checkLoginIframe: false
+    checkLoginIframe: false,
+    silentCheckSsoRedirectUri: `${window.location.origin}/silent-check-sso.html`,
   });
 
   if (!authenticated) {
-    console.warn("User not authenticated!");
+    console.warn("User not authenticated! Attempting to force login.");
+    keycloak.login();
     return false;
   }
 

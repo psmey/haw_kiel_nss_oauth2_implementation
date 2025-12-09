@@ -7,7 +7,7 @@ export function TodoList() {
   const [loading, setLoading] = useState(true);
 
   const api = new TasksApi(
-    new Configuration({ basePath: "http://backend:8080/api/v1" })
+    new Configuration({ basePath: "http://localhost:8081/api/v1" })
   );
 
   useEffect(() => {
@@ -62,7 +62,6 @@ export function TodoList() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
       {todos.map((todo) => {
-        console.log("Rendering todo:", todo)
         return (
           <TodoItem
             key={todo.id}

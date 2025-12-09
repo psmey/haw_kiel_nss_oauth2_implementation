@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Silent Check SSO</title>
+</head>
+
+<body>
+    <script>
+        // This is standard boilerplate code required by Keycloak.
+        // It posts the current location back to the parent frame,
+        // which is how the Keycloak adapter gets the session result.
+        parent.postMessage(location.href, location.origin);
+    </script>
+</body>
+
+</html>
